@@ -28,13 +28,15 @@ A hosted six-day Tokyo and Hakone trip, April 1–6, 2027. The page is self-cont
 - The hero title is live text set in `assets/lost-found-display.woff2`, a font built from the campaign lettering. It only contains the letters in "Lost and Found in Tokyo"; anything else falls back to Manrope.
 - Headings use Manrope Light, self-hosted in `docs/assets/fonts/` (`manrope-light-latin*.woff2`, from Fontsource, SIL OFL).
 - Motion: sections rise in as they scroll into view (CSS scroll-driven animations, so browsers without support simply show everything). The hero shows at once, with no fade-in, so the headline isn't hidden while the page loads. Visitors who ask for reduced motion get no animation.
+- The top bar hides once the hero scrolls out of view and comes back when you return to the top.
+- Sections follow the Mexico page's sales structure: "Everything else" (what's included and what you'll handle), "Is this your trip?", the investment with both room prices, and a "One last thing" finale.
 - The Day 2, 3 and 5 photos are portraits shown in short landscape cards, so they're cropped to 4:3 (1800×1350) before encoding. Each crop keeps the area the card shows: `cwebp -crop 0 Y 1800 1350`, with Y = 315 for `sensoji-pagoda`, 608 for `hakone-torii` and 810 for `side-street-dusk`. The originals in `originals/tokyo/` are uncropped.
 - Day 1, 2, 3, 4 and 5 photos, the after-dark photos and the yakitori alley photo are Unsplash stock photos. There are no real trip photos for Tokyo, so these are final.
 
 ### Links
 
 - The first hero CTA ("Let's do Tokyo") scrolls to the itinerary.
-- Every other CTA opens Zina's Calendly. The URL is written into each of the 8 links, so change it with a find-and-replace across `index.html`.
+- Every other CTA opens Zina's Calendly. The URL is written into each booking link, so change it with a find-and-replace across `index.html`.
 - The "spots left" count is set at the bottom of `index.html` (`SPOTS_LEFT`).
 
 ## [The Wild Within 2026](https://trips.theeuzina.com/safari/) ([docs/safari/](./docs/safari/))
