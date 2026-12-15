@@ -25,7 +25,10 @@ Everything under `docs/` is public. Never put source files, drafts or anything p
   ```sh
   grep -o 'https\?://[^"'"'"' )]*' docs/<slug>/index.html | sort -u
   ```
+  The one exception is the Meta Pixel (the `connect.facebook.net` script and its `facebook.com/tr` fallback image) on pages that run Meta ads. Those pages also get a `<slug>/meeting-confirmed/` page that the trip's Calendly event redirects to after booking. Copy both from `docs/mexico/` or `docs/tokyo/`.
 - Fonts are self-hosted in the shared `docs/assets/fonts/` (latin and latin-ext `woff2` subsets) and declared with `@font-face` in each page's `<style>`, using root-relative URLs (`/assets/fonts/…`) so every page and its preloads share one cached file. Available: DM Sans (variable, 400–700), Fraunces (variable, weights 100–900 plus the `opsz` axis) and Nobile (static 400 and 700). Reuse these before adding new ones; add new fonts to the same folder.
+- Link the logo to https://www.theeuzina.com/ so visitors can reach the main site.
+- Booking buttons link straight to the trip's own Calendly event, written into each `href` (no script that rewrites them). Before merging, check every booking link is for this trip, not one copied from another page.
 - Link the shared icon in `<head>`: `<link rel="icon" href="/favicon.ico" sizes="48x48">` and `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`.
 - Add a section for the new page to `README.md`.
 
@@ -53,6 +56,8 @@ Requires `cwebp` (`brew install webp`). `sips` (built into macOS) reads dimensio
    enc $O/host-photo.jpg 65 700 1200   # inline photo
    enc $O/small.jpg 75 540             # small image at its own width
    ```
+   If a photo is shown in a slot of a very different shape (for example a portrait photo in a short landscape card with `object-fit: cover`), crop it to the slot's shape while encoding, with `cwebp -crop x y width height` before `-resize`. Otherwise phones download pixels that are never shown. Keep the uncropped original in `originals/`, and note the crop in `README.md`.
+
    Check one result by eye before moving on. If a grainy photo comes out heavy (over ~400 KB), lowering quality a few points is fine.
 
 3. Reference them in the page:
@@ -65,7 +70,7 @@ Requires `cwebp` (`brew install webp`). `sips` (built into macOS) reads dimensio
    - **Backgrounds:** put the 1000 version in the base CSS rule and the 2000 version in `@media(min-width:1000px){…}`.
    - **Below-the-fold backgrounds:** add the `lazy-bg` class. The page's script adds `bg-in` as the element nears the viewport, and `.js .lazy-bg:not(.bg-in){background-image:none}` holds the image back until then. Without JavaScript, backgrounds load normally.
    - **Hero image:** never lazy-load it. Preload it in `<head>` with `fetchpriority="high"`, using one `<link rel="preload" as="image">` per size with matching `media` attributes.
-   - Don't put the `reveal` fade-in class on above-the-fold content. It hides the headline until the script runs and slows Largest Contentful Paint.
+   - Don't fade in above-the-fold content, whether with the `reveal` class or a CSS animation that starts at opacity 0. It hides the headline while the page loads. Lighthouse doesn't count text while it's transparent, so it can still score 100 by timing a smaller element such as the logo; check the headline is visible as soon as the page renders.
    - Keep page content inside a `<main>` element.
 4. Delete published variants that are no longer referenced, and check every `assets/` path in the HTML points to a file that exists.
 
