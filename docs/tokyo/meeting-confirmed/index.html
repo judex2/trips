@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Call Scheduled · EU Zina Tokyo</title>
+  <meta name="description" content="Your personal call with Zina is scheduled.">
+  <meta name="theme-color" content="#061D20">
+  <link rel="preload" href="/assets/fonts/manrope-light-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','27046946568327675');
+    fbq('track','PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+  <style>
+    @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/dm-sans-latin.woff2) format("woff2")}@font-face{font-family:"Manrope";font-style:normal;font-weight:300;font-display:swap;src:url(/assets/fonts/manrope-light-latin.woff2) format("woff2")}
+    *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100svh;background:linear-gradient(rgba(6,29,32,.72),rgba(6,29,32,.92)),url('../assets/hero-rooftop-1000.webp') 70% center/cover #061D20;color:#F7EDD9;font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:grid;place-items:center;padding:32px}@media(min-width:1000px){body{background-image:linear-gradient(rgba(6,29,32,.72),rgba(6,29,32,.92)),url('../assets/hero-rooftop-1360.webp')}}.card{width:min(860px,100%);background:rgba(13,48,52,.88);border:1px solid rgba(247,237,217,.14);border-radius:28px;padding:clamp(38px,8vw,88px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}.logo{display:block;width:150px;height:auto;margin-bottom:48px}.label{margin:0;text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:650;color:#D78B46}h1{font-family:"Manrope",sans-serif;font-weight:300;text-shadow:.018em 0 0 currentColor;font-size:clamp(2.8rem,7vw,5.4rem);line-height:1;letter-spacing:-.03em;color:#F3A396;margin:.35em 0 .4em}p{max-width:660px;font-size:clamp(17px,2.2vw,20px);line-height:1.65;color:#D4DED9}strong{color:#F7EDD9;font-weight:650}.button{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 28px;border-radius:999px;background:#F3A396;color:#061D20;text-decoration:none;font-size:15px;font-weight:650}.button:hover{background:#F7EDD9}a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=27046946568327675&amp;ev=PageView&amp;noscript=1"></noscript>
+  <main class="card">
+    <img class="logo" src="../assets/eu-zina-logo.svg" width="150" height="47" alt="EU Zina">
+    <p class="label">Tokyo + Hakone · April 1–6, 2027</p>
+    <h1>Your call with Zina is scheduled.</h1>
+    <p><strong>You’re one step closer to Tokyo.</strong></p>
+    <p>Check your inbox for the meeting confirmation and details. Zina looks forward to learning more about you, answering your questions and helping you decide whether this experience is the right fit.</p>
+    <a class="button" href="../">Return to the Tokyo trip</a>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const bookingId = params.get('invitee') || params.get('event') || params.get('booking') || params.get('uuid');
+      const dedupeKey = `eu-zina-meta-schedule:${bookingId || 'tokyo-confirmation-page'}`;
+      if (localStorage.getItem(dedupeKey)) return;
+      const trackSchedule = () => {
+        if (typeof window.fbq !== 'function') return false;
+        window.fbq('track', 'Schedule', {}, bookingId ? { eventID: `calendly-${bookingId}` } : undefined);
+        localStorage.setItem(dedupeKey, new Date().toISOString());
+        return true;
+      };
+      if (trackSchedule()) return;
+      let attempts = 0;
+      const timer = window.setInterval(() => {
+        attempts += 1;
+        if (trackSchedule() || attempts >= 40) window.clearInterval(timer);
+      }, 250);
+    })();
+  </script>
+</body>
+</html>

@@ -36,7 +36,8 @@ A hosted six-day Tokyo and Hakone trip, April 1–6, 2027. The page is self-cont
 ### Links
 
 - The first hero CTA ("Let's do Tokyo") scrolls to the itinerary.
-- Every other CTA opens Zina's Calendly. The URL is written into each booking link, so change it with a find-and-replace across `index.html`.
+- Every other CTA opens Zina's Tokyo Calendly event (`calendly.com/zinawilde/tokyo-2027`). The URL is written into each booking link, so change it with a find-and-replace across `index.html`.
+- The page loads the same Meta Pixel as the Mexico page. After booking, the Calendly event should redirect to [`/tokyo/meeting-confirmed/`](./docs/tokyo/meeting-confirmed/) (set in the event's confirmation page settings, with event details passed along), which records a `Schedule` event for the ads.
 - The "spots left" count is set at the bottom of `index.html` (`SPOTS_LEFT`).
 
 ## [The Wild Within 2026](https://trips.theeuzina.com/safari/) ([docs/safari/](./docs/safari/))

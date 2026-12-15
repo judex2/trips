@@ -25,6 +25,7 @@ Everything under `docs/` is public. Never put source files, drafts or anything p
   ```sh
   grep -o 'https\?://[^"'"'"' )]*' docs/<slug>/index.html | sort -u
   ```
+  The one exception is the Meta Pixel (the `connect.facebook.net` script and its `facebook.com/tr` fallback image) on pages that run Meta ads. Those pages also get a `<slug>/meeting-confirmed/` page that the trip's Calendly event redirects to after booking. Copy both from `docs/mexico/` or `docs/tokyo/`.
 - Fonts are self-hosted in the shared `docs/assets/fonts/` (latin and latin-ext `woff2` subsets) and declared with `@font-face` in each page's `<style>`, using root-relative URLs (`/assets/fonts/…`) so every page and its preloads share one cached file. Available: DM Sans (variable, 400–700), Fraunces (variable, weights 100–900 plus the `opsz` axis) and Nobile (static 400 and 700). Reuse these before adding new ones; add new fonts to the same folder.
 - Link the logo to https://www.theeuzina.com/ so visitors can reach the main site.
 - Booking buttons link straight to the trip's own Calendly event, written into each `href` (no script that rewrites them). Before merging, check every booking link is for this trip, not one copied from another page.
