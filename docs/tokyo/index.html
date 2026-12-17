@@ -31,6 +31,7 @@
 @font-face{font-family:"Manrope";font-style:normal;font-weight:300;font-display:swap;src:url(/assets/fonts/manrope-light-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:300;font-display:swap;src:url(/assets/fonts/manrope-light-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Lost Found Display';src:url(assets/lost-found-display.woff2) format('woff2');font-display:block}
+:root{--sec:clamp(96px,12vw,160px);--sec-l:clamp(96px,12vw,168px);--sec-s:clamp(88px,10vw,140px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:dark}
 body{margin:0;background:#061D20;color:#F7EDD9;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -87,15 +88,27 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 .details div{font-size:15px;line-height:1.6;color:#B9CAC4}.details b{display:block;margin-bottom:6px;font-size:13px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:#F7EDD9}
 #topbar{transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s ease}#topbar.away{transform:translateY(-110%);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.marquee{width:auto;justify-content:center}.marquee p{white-space:normal;flex-wrap:wrap;justify-content:center;row-gap:8px;padding:0 20px}.marquee p[aria-hidden]{display:none}}
+.hero-fade{display:none}
 @media (max-width:720px){
-.hero{min-height:100svh!important;min-height:720px}.heroin{padding-top:120px!important;padding-bottom:72px!important;gap:22px!important}.hero-img{object-position:76% center!important}
+:root{--sec:64px;--sec-l:64px;--sec-s:60px}
+.hero{display:block!important;min-height:0!important}
+.hero-img{position:relative!important;inset:auto!important;display:block;width:100%!important;height:auto!important;aspect-ratio:4/3;object-position:62% center!important}
+.hero-scrim-x{display:none}
+.hero-fade{display:block;position:absolute;left:0;right:0;top:calc(75vw - 90px);height:92px;background:linear-gradient(180deg,rgba(6,29,32,0),#061D20)}
+.heroin{padding-top:0!important;padding-bottom:44px!important;margin-top:-18px;gap:18px!important}
+.tokyo-hero-title{font-size:clamp(46px,13.5vw,58px)!important}
 .navlinks,.cue-wrap{display:none!important}.logo{width:104px!important}.navcta{min-height:40px!important;padding:0 16px!important;font-size:13px!important}
+#topbar{padding-top:14px!important;padding-bottom:14px!important}
 .sec-tall{min-height:0!important}.glass{backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
 .btn{min-height:50px}.cta-row .btn,.cta-full{width:100%;justify-content:center}.cta-full{align-self:stretch!important;text-align:center;padding:12px 18px!important;font-size:15px!important}#join .glass{padding:22px 16px!important}#join .glass>div{flex-basis:100%!important;min-width:0}#join .glass>div:last-child{padding:22px 18px!important}.fit-card{padding:24px 20px!important}
-.lead{font-size:16.5px!important}.pad-top-lg{padding-top:0!important}
-.parea-fig{min-height:420px!important}.zina-fig{max-width:none!important}
-.drift,.drift-hero{animation:none!important;transform:scale(1.04)}
-.ticker{font-size:18px!important;gap:32px!important}
+.lead{font-size:16px!important;line-height:1.6!important}.pad-top-lg{padding-top:0!important}
+.parea-fig{min-height:300px!important}.zina-fig{max-width:none!important}.zina-fig>div{aspect-ratio:1/1!important}
+.card>div:first-child{height:180px!important}.card>div:last-child{padding:18px 20px 22px!important}
+.finale{min-height:0!important}.finale>.wrap{padding-top:72px!important;padding-bottom:72px!important;gap:20px!important}
+#itinerary>.wrap{gap:32px!important}.fit-cards{margin-top:20px!important;gap:16px!important}.fit-list li{padding:11px 0!important;font-size:16px!important}
+.inc-grid li{padding:13px 0!important}
+section>.wrap[style*="gap:48px 96px"],section.wrap[style*="gap:56px 96px"]{gap:32px!important}
+.drift,.drift-hero{animation:none!important;transform:scale(1.04)}.hero-img{transform:none!important}
 }
 </style>
 </head>
@@ -115,9 +128,10 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 <main>
 <section id="top" class="hero" style="position:relative;min-height:clamp(640px,56.25vw,940px);display:flex;align-items:flex-end;overflow:clip">
 <img class="bg drift-hero hero-img" src="assets/hero-rooftop-1000.webp" srcset="assets/hero-rooftop-1000.webp 1000w, assets/hero-rooftop-1360.webp 1360w" sizes="100vw" width="1360" height="768" alt="Friends talking over drinks at a rooftop bar with Tokyo Tower lit up behind them" fetchpriority="high" style="object-position:55% center;transform-origin:70% 50%">
-<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,29,32,.94) 0%,rgba(6,29,32,.7) 34%,rgba(6,29,32,.12) 70%,rgba(6,29,32,0) 100%)"></div>
+<div class="hero-scrim-x" aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,29,32,.94) 0%,rgba(6,29,32,.7) 34%,rgba(6,29,32,.12) 70%,rgba(6,29,32,0) 100%)"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(0deg,#061D20 0%,rgba(6,29,32,0) 38%)"></div>
 <svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;opacity:.09;mix-blend-mode:overlay;pointer-events:none"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<div class="hero-fade" aria-hidden="true"></div>
 <div class="wrap heroin" style="position:relative;width:100%;padding-top:120px;padding-bottom:110px;display:flex;flex-direction:column;gap:28px">
 <p style="margin:0;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:650;letter-spacing:.2em;text-transform:uppercase;color:#B9CAC4"><span class="glow" style="width:8px;height:8px;border-radius:50%;background:#D78B46;box-shadow:0 0 14px 3px rgba(215,139,70,.7)"></span>Tokyo, Japan · Spring 2027</p>
 <h1 class="tokyo-hero-title" style="margin:0;font-size:clamp(50px,8vw,116px);color:#F3A396;max-width:9ch"><span style="display:block">Lost and</span><span style="display:block">Found in</span><span style="display:block">Tokyo</span></h1>
@@ -138,7 +152,7 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 <img class="bg drift" src="assets/mirrored-escalator-1000.webp" srcset="assets/mirrored-escalator-1000.webp 1000w, assets/mirrored-escalator-1200.webp 1200w" sizes="100vw" width="1200" height="854" decoding="async" alt="A traveler walking down a mirrored glass escalator into a Tokyo street" loading="lazy" style="object-position:center 55%">
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,29,32,.9) 0%,rgba(6,29,32,.62) 50%,rgba(6,29,32,.3) 100%)"></div>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,#061D20 0%,rgba(6,29,32,0) 18%,rgba(6,29,32,0) 82%,#0D3034 100%)"></div>
-<div class="wrap" style="position:relative;width:100%;padding-top:clamp(96px,12vw,160px);padding-bottom:clamp(96px,12vw,160px)">
+<div class="wrap" style="position:relative;width:100%;padding-top:var(--sec);padding-bottom:var(--sec)">
 <div class="glass rvg" style="max-width:1080px;display:flex;flex-wrap:wrap;gap:32px 72px;padding:clamp(28px,4vw,56px);border-radius:28px;background:rgba(6,29,32,.58)">
 <span class="sheen" aria-hidden="true"></span>
 <div style="position:relative;flex:1 1 400px;display:flex;flex-direction:column;gap:24px">
@@ -155,7 +169,7 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 </section>
 
 <section id="itinerary" style="background:#0D3034">
-<div class="wrap" style="padding-top:clamp(88px,10vw,140px);padding-bottom:clamp(88px,10vw,140px);display:flex;flex-direction:column;gap:56px">
+<div class="wrap" style="padding-top:var(--sec-s);padding-bottom:var(--sec-s);display:flex;flex-direction:column;gap:56px">
 <div class="rv" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
 <div style="display:flex;flex-direction:column;gap:20px">
 <p class="eyebrow">The itinerary</p>
@@ -193,7 +207,7 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 </div>
 </section>
 
-<section class="wrap" style="padding-top:clamp(96px,12vw,168px);padding-bottom:clamp(96px,12vw,168px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(40px,5vw,80px);align-items:start">
+<section class="wrap" style="padding-top:var(--sec-l);padding-bottom:var(--sec-l);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(40px,5vw,80px);align-items:start">
 <div class="rv" style="display:flex;flex-direction:column;gap:22px">
 <p class="eyebrow">The people</p>
 <h2 class="hstroke" style="margin:0;font-size:clamp(36px,3.8vw,54px);line-height:1.06;letter-spacing:-.02em">Come alone.<br>You won’t be alone for long.</h2>
@@ -218,7 +232,7 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 
 <section style="position:relative;background:#0D3034;overflow:clip">
 <div aria-hidden="true" class="glow" style="position:absolute;width:520px;height:520px;right:-140px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(215,139,70,.22),rgba(215,139,70,0) 70%)"></div>
-<div class="wrap" style="position:relative;padding-top:clamp(96px,12vw,160px);padding-bottom:clamp(96px,12vw,160px);display:flex;flex-direction:column;gap:56px">
+<div class="wrap" style="position:relative;padding-top:var(--sec);padding-bottom:var(--sec);display:flex;flex-direction:column;gap:56px">
 <div style="display:flex;flex-wrap:wrap;gap:32px 88px">
 <div class="rv" style="flex:1 1 420px;display:flex;flex-direction:column;gap:22px">
 <p class="eyebrow">The table / After dark</p>
@@ -248,9 +262,9 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 </div>
 </section>
 
-<section class="wrap" style="padding-top:clamp(96px,12vw,168px);padding-bottom:clamp(96px,12vw,168px);display:flex;flex-wrap:wrap;align-items:center;gap:56px 96px">
+<section class="wrap" style="padding-top:var(--sec-l);padding-bottom:var(--sec-l);display:flex;flex-wrap:wrap;align-items:center;gap:56px 96px">
 <figure class="frame rv zina-fig" style="flex:1 1 360px;max-width:520px;margin:0;display:flex;flex-direction:column;gap:14px">
-<div style="position:relative;border-radius:24px;overflow:clip;aspect-ratio:4/5;border:1px solid rgba(247,237,217,.1)"><img src="assets/zina-wilde-700.webp" srcset="assets/zina-wilde-700.webp 700w, assets/zina-wilde-1200.webp 1200w" sizes="(max-width:900px) calc(100vw - 40px), 520px" width="1336" height="1999" decoding="async" alt="Portrait of Zina Wilde" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block"></div>
+<div style="position:relative;border-radius:24px;overflow:clip;aspect-ratio:4/5;border:1px solid rgba(247,237,217,.1)"><img src="assets/zina-wilde-airport-700.webp" srcset="assets/zina-wilde-airport-700.webp 700w, assets/zina-wilde-airport-1200.webp 1200w" sizes="(max-width:900px) calc(100vw - 40px), 520px" width="1320" height="1728" decoding="async" alt="Zina Wilde at the airport, holding a boarding pass" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block"></div>
 <figcaption style="font-size:13px;letter-spacing:.04em;color:#B9CAC4">Zina Wilde</figcaption>
 </figure>
 <div class="rv" style="flex:1 1 440px;display:flex;flex-direction:column;gap:22px">
@@ -269,7 +283,7 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 
 <section class="included-sec" style="position:relative;overflow:clip;background:#0D3034">
 <div aria-hidden="true" class="glow" style="position:absolute;width:640px;height:640px;left:-220px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(215,139,70,.18),rgba(215,139,70,0) 70%)"></div>
-<div class="wrap" style="position:relative;padding-top:clamp(96px,12vw,160px);padding-bottom:clamp(96px,12vw,160px);display:flex;flex-wrap:wrap;gap:48px 96px">
+<div class="wrap" style="position:relative;padding-top:var(--sec);padding-bottom:var(--sec);display:flex;flex-wrap:wrap;gap:48px 96px">
 <div class="rv" style="flex:1 1 380px;display:flex;flex-direction:column;gap:22px;align-self:flex-start">
 <p class="eyebrow">Everything else</p>
 <h2 class="hstroke" style="margin:0;font-size:clamp(38px,4.6vw,64px);line-height:1.04;letter-spacing:-.025em">We planned it.<br><span style="color:#F3A396">You get to experience it.</span></h2>
@@ -291,7 +305,7 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 <section class="fit-sec" style="position:relative;overflow:clip">
 <img class="bg" src="assets/shibuya-crossing-night-1200.webp" alt="" aria-hidden="true" width="1800" height="1200" loading="lazy" decoding="async" style="filter:blur(8px) saturate(120%);transform:scale(1.08)">
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,#0D3034 0%,rgba(6,29,32,.78) 22%,rgba(6,29,32,.78) 78%,#061D20 100%)"></div>
-<div class="wrap" style="position:relative;padding-top:clamp(96px,12vw,160px);padding-bottom:clamp(96px,12vw,160px);display:flex;flex-direction:column;align-items:center;gap:20px">
+<div class="wrap" style="position:relative;padding-top:var(--sec);padding-bottom:var(--sec);display:flex;flex-direction:column;align-items:center;gap:20px">
 <p class="eyebrow rv">Is this your trip?</p>
 <h2 class="hstroke rv" style="margin:0;text-align:center;font-size:clamp(44px,6vw,88px);line-height:1;letter-spacing:-.03em">You already know.</h2>
 <div class="fit-cards">
@@ -304,7 +318,7 @@ a:focus-visible{outline:2px solid #F3A396;outline-offset:3px}
 <section id="join" style="position:relative;overflow:clip;background:#0D3034">
 <img class="bg" src="assets/hero-rooftop-1000.webp" srcset="assets/hero-rooftop-1000.webp 1000w, assets/hero-rooftop-1360.webp 1360w" sizes="100vw" width="1360" height="768" alt="" aria-hidden="true" loading="lazy" decoding="async" style="object-position:80% 30%;opacity:.28;filter:blur(3px) saturate(120%)">
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,#061D20 0%,rgba(6,29,32,.6) 40%,#061D20 100%)"></div>
-<div class="wrap" style="position:relative;padding-top:clamp(96px,12vw,160px);padding-bottom:clamp(96px,12vw,160px)">
+<div class="wrap" style="position:relative;padding-top:var(--sec);padding-bottom:var(--sec)">
 <div class="glass rvg" style="display:flex;flex-wrap:wrap;gap:48px 72px;padding:clamp(28px,5vw,64px);border-radius:32px;background:rgba(13,48,52,.5)">
 <span class="sheen" aria-hidden="true"></span>
 <div style="position:relative;flex:1 1 420px;display:flex;flex-direction:column;gap:24px">
